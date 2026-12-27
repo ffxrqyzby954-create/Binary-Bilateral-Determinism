@@ -4,7 +4,7 @@
 
 [Paper](Bilateral_Bits.pdf) · [LaTeX source](Bilateral_Bits.tex) · [Finite checks](check_bilateral.py)
 
-AI-assisted research preprint. It has not undergone independent peer review.
+This preprint has not undergone independent peer review.
 
 ## The 1996 question
 
