@@ -1,0 +1,389 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.62in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,61,101}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\fld}{\mathbb F_2}
+\newcommand{\sg}{\sigma}
+\hypersetup{pdftitle={A binary bilaterally deterministic rho-mixing process},pdfauthor={Zhouding Liu}}
+\title[Bilateral determinism and maximal correlation]{A binary bilaterally deterministic $\rho$-mixing process}
+\author{Zhouding Liu}
+\address{Independent researcher}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 60G10. Secondary 37A25, 60G25, 60E15}
+\keywords{Bilateral determinism, double tail, maximal correlation,
+$\rho$-mixing, stationary binary process, Walsh expansion, renewal process}
+\begin{document}
+\begin{abstract}
+We construct a strictly stationary binary process whose double tail
+determines the entire process and whose past--future maximal
+correlation at distance $n$ is $O(n^{-1/2}\log^2(n+2))$. This
+answers a question of Burton, Denker and Smorodinsky. A run of zeros
+in an iid sequence selects an arithmetic progression of earlier
+bits. The parity on this progression can recover a missing bit
+when both tails are known. For prediction from one side, a Walsh
+character can be recovered only if its first index occurs among
+the first indices of the observed progressions, apart from a
+controlled collision event. A variable-length binary encoding
+preserves both properties.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For a strictly stationary process $X=(X_i)_{i\in\Z}$ write
+$\F_I^X=\sigma(X_i:i\in I)$, using integer indices in all intervals.
+The process is bilaterally deterministic if
+\begin{equation}\label{eq:bilateral}
+   \bigcap_{r\ge1}\F^X_{\Z\setminus[-r,r]}=\F^X_{\Z}
+                        \quad\text{modulo null sets}.
+\end{equation}
+Write $\rho_X(n)$ for the supremum of $|\E FG|$ over centered
+real unit vectors in $L^2$ of $\F^X_{(-\infty,0]}$ and
+$\F^X_{[n,\infty)}$, respectively. Equivalently it is the norm
+of conditional expectation from the centered past space to the
+future space. The process is $\rho$-mixing if $\rho_X(n)\to0$.
+
+Bradley \cite{B86} constructed a real-valued bilaterally deterministic
+$\rho$-mixing process. Burton, Denker and Smorodinsky \cite{BDS}
+obtained bilateral determinism together with strong mixing on a
+finite alphabet. They asked whether one could also have $\rho$-mixing
+on a finite alphabet. See Bradley \cite[Question~3, p.~117]{B05}.
+
+\begin{theorem}\label{th:binary}
+There is a nonconstant strictly stationary process $X$ on $\{0,1\}$
+satisfying \eqref{eq:bilateral} and
+\[
+             \rho_X(n)\le C\frac{\log^2(n+2)}{\sqrt n}
+                         \qquad(n\ge1).
+\]
+\end{theorem}
+
+We first work with two bits per site. The first bit is fresh and
+the second records a parity of earlier first bits. The same fresh
+bits choose which parities to record. For decoding from both sides,
+each missing bit only needs to occur on some progression that
+misses the other unknown bits. For maximal correlation one must
+control all functions of the past simultaneously. The relevant
+question is then how likely a \emph{fixed} finite subset of past
+indices is to belong to the span of the random rows seen from
+the future.
+
+\section{The parity rule}
+Let $B=(B_i)_{i\in\Z}$ be iid fair bits. For $l\ge1$ set
+\[
+       M_l=l+1,\qquad p_l=2^{-M_l},\qquad
+       K_l=l\,2^{M_l},\qquad L_l=M_l K_l .
+\]
+Say that $i$ has level $l$ if the $M_l$ bits immediately preceding
+$i$ are a one followed by $l$ zeros. The levels at a site are
+mutually exclusive. At a site of level $l$ put
+\begin{equation}\label{eq:row}
+       Y_i=\sum_{h=1}^{K_l} B_{i-hM_l}\pmod 2 .
+\end{equation}
+Otherwise put $Y_i=0$. We call $i-L_l$ the first index of this
+row. The process $Z_i=(B_i,Y_i)$ is strictly stationary by
+translation covariance, and its past through zero is exactly
+$\sigma(B_j:j\le0)$.
+
+\begin{lemma}\label{lem:recover}
+The process $Z$ is bilaterally deterministic.
+\end{lemma}
+\begin{proof}
+Fix $r$ and $t\in[-r,r]$. For $M_l>2r+1$ consider the sites
+$i=t+hM_l$ with $2\le h\le K_l$. The level tests at these sites
+for this $l$ use disjoint strings entirely to the right of $r$.
+The chance that none succeeds is at most
+\[
+                (1-p_l)^{K_l-1}\le \exp(-l+p_l).
+\]
+By Borel--Cantelli there is a successful test at every sufficiently
+large level, almost surely. At such a site \eqref{eq:row} contains
+$t$ and no other index in $[-r,r]$. It recovers $B_t$ from the
+observations outside the interval. This recovers all bits and then
+all parities. We may work modulo null sets simultaneously for
+every $r$. Equivalently, for any event choose an outside version
+for each $r$ and take their limsup to obtain a double-tail version.
+\end{proof}
+
+\section{Prediction from one side}
+We record the elementary Hilbert space fact behind the estimate.
+Identify finite subsets of an index set with vectors over $\fld$,
+using symmetric difference for addition.
+
+\begin{lemma}\label{lem:walsh}
+Let $(b_j)_{j\in J}$ be independent fair bits on a countable
+set, independent of a random element $D$. Given $D$, observe the
+parities of a countable family of finite subsets chosen by $D$.
+Let $\G$ contain exactly $D$ and these observations, and let $V(D)$
+be the algebraic span of the subsets. For a centered square
+integrable function $F$ of the bits with Walsh coefficients
+$\widehat F(S)$,
+\[
+    \|\E(F\mid\G)\|_2^2
+       =\sum_{\varnothing\ne S\subset J,\ |S|<\infty}
+              |\widehat F(S)|^2\PP(S\in V(D)).
+\]
+\end{lemma}
+\begin{proof}
+The characters $(-1)^{\sum_{j\in S} b_j}$ form an orthonormal
+basis. With $D$ fixed, products of the observed characters are
+exactly the characters indexed by the span. They generate the
+square integrable observation space by finite-cylinder
+approximation. Thus conditional expectation retains precisely
+those terms. Parseval and integration over $D$ give the formula.
+\end{proof}
+
+Let $N\ge2$, and expose $D=(B_i)_{i\ge1}$.
+If there is at least one one in $B_1,\ldots,B_{N-1}$, all level
+choices at $i\ge N$ are known. Otherwise declare failure.
+Write
+\[
+         l_N=\min\{l:L_l\ge N\}.
+\]
+For $h\ge0$ also declare failure if a row at $i\ge N$ with
+first index at most zero shares that index with another such
+row, or if a row starts in $[0,h]$. The latter condition is
+used only with $h\le N/2$. Denote this event, including the
+initial failure, by $E_{N,h}$. It depends only on $D$ by testing
+the rows after the initial check has passed.
+
+\begin{lemma}\label{lem:prob}
+For $0\le h\le N/2$ integral,
+\begin{equation}\label{eq:bad}
+ \PP(E_{N,h})\le 2^{1-N}
+       +\sum_{l\ge l_N} L_l p_l\sum_{k>l}p_k
+       +(h+1)\sum_{l:\,L_l\ge N-h}p_l
+       \le C\,\frac{\log^4(N+2)+(h+1)\log^2(N+2)}{N}.
+\end{equation}
+For each fixed $j\le0$ the probability of a row starting at $j$
+among sites $i\ge N$ is at most $\sum_{l\ge l_N}p_l$.
+\end{lemma}
+\begin{proof}
+A given level $l$ can start a row at $j$ only at site $j+L_l$.
+For a collision of levels $l<k$ at $j\le0$ there are at most
+$L_l$ choices of $j$ with $j+L_l\ge N$. The level tests at
+$j+L_l$ and $j+L_k$ use disjoint strings because $L_k-L_l\ge M_k$.
+This gives the middle term, and the other bounds follow by a
+union bound. Finally $\sum_{k>l}p_k=p_l$,
+$L_lp_l=l(l+1)$, $l_N=O(\log(N+2))$ and
+$p_{l_N}=l_N(l_N+1)/L_{l_N}\le l_N(l_N+1)/N$.
+Summing the geometric tails proves \eqref{eq:bad}.
+\end{proof}
+
+\begin{corollary}\label{cor:four}
+We have $\rho_Z(N)\le C\log^2(N+2)/\sqrt N$. The same estimate
+holds for prediction of a centered function of $(B_i)_{i<0}$
+given $D$ and $(Y_i)_{i\ge N}$ when $B_0$ is fixed to either value
+and all other bits are iid fair.
+\end{corollary}
+\begin{proof}
+For the first assertion give the future observer $D$ and, on
+$E_{N,0}$, all past bits. Off that event, the observed parities
+reduce after subtraction of the known bits to rows on $j\le0$.
+The nonempty rows have distinct first indices. The least index of
+a nonempty finite sum of distinct rows is the least of their
+first indices. For a fixed nonempty set $S$ the chance of being
+in the observed span is therefore at most
+\[
+            \PP(E_{N,0})+\sum_{l\ge l_N}p_l .
+\]
+On failure the extra observations are singleton rows, so
+Lemma~\ref{lem:walsh} applies on the whole space. The assertion
+follows by Lemma~\ref{lem:prob}. With $B_0$ fixed, work on $j<0$
+and subtract the known bit as well. All tests on initial success
+use only positive indices, so the same estimates hold.
+\end{proof}
+
+\section{A binary observation}
+Concatenate the words
+\begin{equation}\label{eq:word}
+      1\,1\,1\,0\,B_i\,0\,Y_i\,0
+       \quad\text{followed by one extra zero if }B_i=1.
+\end{equation}
+The length is $8+B_i$. In the stationary version choose
+$R=(B_0,U)$ uniformly over the $17$ pairs $(b,u)$ with $b=0,1$
+and $0\le u<8+b$. Take all other bits iid fair independently of
+$R$, compute the parities as before and put site zero at offset
+$U$ in word zero, counting from zero. Denote the binary process
+by $X$. To see stationarity, the expectation of a bounded test
+function is the expectation under the original iid law of the
+sum over all offsets in word zero, divided by $\E(8+B_0)=17/2$
+under that law. A unit shift replaces the first term by the
+corresponding term in word one, leaving the expectation unchanged.
+In particular all probability-one statements about the indexed
+bits under the original law persist under this length bias.
+
+\subsection{Recovering the block alignment}
+The pattern $111$ occurs exactly at the beginnings of words.
+Consequently the observations on the two sides of a deleted
+interval give both outer sequences of pairs, with an initially
+unknown shift of the indices on one side. To prove that no shift
+is possible, we use the following property of the indexed bits.
+
+\begin{lemma}\label{lem:shift}
+Almost surely, if another bit sequence $B'$ with parities $Y'$
+satisfies, for some integers $r\ge1$ and $d$,
+\[
+   (B'_i,Y'_i)=(B_i,Y_i)\quad(i>r),\qquad
+   B'_i=B_{i+d}\quad(i<-r),
+\]
+then $d=0$ and $B'=B$.
+\end{lemma}
+\begin{proof}
+It suffices to prove the assertion under the original iid law.
+Fix $r$ and $d\ne0$. At each large level $l$ consider the sites
+\[
+     L_l/3\le i\le L_l/2,\qquad
+             i\equiv\lfloor M_l/2\rfloor\pmod {M_l}.
+\]
+For large $l$ there are at least $K_l/7$ candidates. The level
+tests are independent for this $l$, use only indices above $r$,
+and fail collectively with probability at most $\exp(-l/7)$.
+Take the first successful site when one exists. Almost surely it
+exists for all sufficiently large $l$. All the choices for large
+$l$ are functions of the positive bits alone.
+
+The selected row avoids $[-r-|d|,r+|d|]$ for large $l$ by its
+residue, and its first index is at most $-L_l/2$.
+Let $J_l$ be its negative indices. The level is the same for
+$B'$ and $B$. Equality of the two parities forces
+\begin{equation}\label{eq:shift}
+               \sum_{j\in J_l}(B_j+B_{j+d})=0
+                           \quad\text{in }\fld .
+\end{equation}
+Conditional on the positive bits these are equations in independent
+fair negative bits. The least index in the symmetric difference
+of $J_l$ and $J_l+d$ is $\min J_l+\min(0,d)$, tending to minus
+infinity. A subsequence of the equations with strictly decreasing
+least indices is linearly independent. The chance of satisfying
+its first $s$ equations is $2^{-s}$. Thus \eqref{eq:shift} cannot
+hold for all sufficiently large $l$. Countably many pairs $(r,d)$
+are covered. If $d=0$, the successful rows in the proof of
+Lemma~\ref{lem:recover} recover every remaining bit, as their
+level tests and parities use only observations on the right
+and the other summands are known on the two sides.
+\end{proof}
+
+Suppose two encoded realizations coincide outside a fixed finite
+interval in physical time. Match a common word start far to the
+right and relabel the second sequence of words to agree there.
+The left tails must then agree up to an integer shift, since they
+also have the same word starts sufficiently far to the left.
+Lemma~\ref{lem:shift} gives identical indexed bits and hence
+identical word lengths and parities. The matched start fixes all
+physical positions. This proves bilateral determinism. Formally,
+take two conditionally independent copies given the outside
+observations. They coincide almost surely by the argument just
+given, so every binary site has conditional variance zero. Apply
+the limsup argument of Lemma~\ref{lem:recover}.
+
+\subsection{The position of the origin}
+It remains to control information about the distinguished word
+and its offset $R$. Let $\nu_z^n$ be the law of $(X_t)_{t\ge n}$
+given $R=z$. We use total variation in the convention $\sup_A$.
+
+\begin{lemma}\label{lem:clock}
+Uniformly over the $17$ possible values,
+\[
+        \|\nu_z^n-\nu_{z'}^n\|_{\tv}
+                       \le C\,\frac{\log^4(n+2)}n.
+\]
+\end{lemma}
+\begin{proof}
+We may take $n$ large. Couple the positive word bits for the two
+starting pairs so that after a common word start they agree,
+using the same fresh bits thereafter. The first such simultaneous
+start can be taken to have an exponentially decreasing tail.
+Indeed, run the two renewal processes independently until they
+meet. From any pair of residual waiting times between zero and
+nine, both can have a start exactly $80$ sites later with probability
+bounded below by a positive constant. Every integer between $71$
+and $80$ is a sum of eights and nines. The required finite lists
+of lengths each have positive probability. Iteration in intervals
+of length $80$ proves the claim. Bits at a word start are sampled
+only when that start is reached.
+
+Take $N=\lfloor n/10\rfloor$ and $h=\lceil A\log(n+2)\rceil$,
+where $A$ is large enough that failure to meet by time $h$ has
+probability $O(n^{-2})$. Every word meeting $[n,\infty)$ has
+index at least $N$ in each copy. If the clocks have met by time
+$h$, the common sequence of fresh words begins at indices at
+most $h$ in the two copies. Except with probability at most
+$2\cdot 2^{-(N-h-1)}$, each string of bits from index $h+1$
+through $N-1$ contains a one. Thus the level tests of corresponding
+words meeting $[n,\infty)$ agree and use only the common sequence.
+
+Condition on the coupled positive bits. Exclude $E_{N,h}$ in
+both copies as well. The remaining rows of interest have first
+indices either greater than $h$ or strictly negative. A row of
+the first kind uses only common bits. In corresponding rows the
+distances in word indices from the common start to their first
+indices agree. Hence these two cases agree between copies.
+All rows of the second kind have distinct negative first indices
+within each copy. Conditional on the positive bits and the starting
+pair, their parities are independent fair bits. Indeed, every
+finite subfamily has full row rank on the negative indices.
+Known additive constants, including the bit at index zero, do
+not change this law. Thus the two conditional future laws agree
+on the good event. Integrating and using \eqref{eq:bad} gives the
+bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:binary}]
+The binary past is measurable with respect to $R$ and the negative
+bits. For a centered unit vector $F$ of this past write
+$F=F_0+F_1$, where $F_0=\E(F\mid R)$. For $F_1$, give the future
+observer $R$, the positive bits, and $(Y_i)_{i\ge N}$ with
+$N=\lfloor n/10\rfloor$. These determine the required future
+when $n$ is large. Apply the conditional assertion of
+Corollary~\ref{cor:four} for each starting pair, and average the
+squared bounds.
+
+For $F_0$ the joint law of $R$ and the future differs from their
+product in total variation by at most the bound $\Delta_n$ of
+Lemma~\ref{lem:clock}, by convexity. Consequently
+$\|\E(F_0\mid\F^X_{[n,\infty)})\|_1\le2\Delta_n\|F_0\|_\infty$,
+by testing against the sign of that conditional expectation.
+Its squared $L^2$ norm is at most $2\Delta_n\|F_0\|_\infty^2$,
+and $\|F_0\|_\infty\le\sqrt{17}\|F_0\|_2$. Adding the two norm
+bounds proves the claimed rate. Both bits occur with positive
+probability, and bilateral determinism was proved above.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{B86}
+R.~C. Bradley (1986). A bilaterally deterministic $\rho$-mixing
+stationary random sequence.
+\emph{Trans. Amer. Math. Soc.} \textbf{294}, 233--241.
+\bibitem{B05}
+R.~C. Bradley (2005).
+\href{https://doi.org/10.1214/154957805100000104}{Basic properties of
+strong mixing conditions. A survey and some open questions}.
+\emph{Probab. Surv.} \textbf{2}, 107--144.
+\bibitem{BDS}
+R.~M. Burton, M. Denker and M. Smorodinsky (1996).
+\href{https://doi.org/10.1007/BF02761036}{Finite state bilaterally
+deterministic strongly mixing processes}.
+\emph{Israel J. Math.} \textbf{95}, 115--133.
+\end{thebibliography}
+\end{document}
